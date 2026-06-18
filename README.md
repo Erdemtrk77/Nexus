@@ -32,15 +32,3 @@ Kullanıcı dostu arayüzü ve güçlü güvenlik altyapısı ile sağlık perso
 * **Frontend:** HTML5, CSS3, JavaScript
 * **UI/UX Framework:** Bootstrap 5
 * **Etkileşim:** SweetAlert2 (Dinamik Uyarılar), FontAwesome 6
-
-## 📸 Ekran Görüntüleri
-*(Buraya projenden 2-3 tane güzel ekran görüntüsü ekleyebilirsin. Örn: Doktor Paneli, Randevu Ekranı)*
-> `![Ana Sayfa](img/ornek1.png)`
-
-## 🛠️ Kurulum ve Çalıştırma
-
-Projeyi kendi lokal ortamınızda (XAMPP, WAMP, Laragon vb.) çalıştırmak için aşağıdaki adımları izleyin:
-
-1. Projeyi bilgisayarınıza klonlayın:
-```bash
-   git clone [https://github.com/KULLANICI_ADIN/nexus-saglik.git](https://github.com/KULLANICI_ADIN/nexus-saglik.git)
