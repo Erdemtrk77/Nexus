@@ -1,0 +1,839 @@
+/*==================================
+  GENEL DEĞİŞKENLER VE TEMEL STİLLER
+==================================*/
+:root {
+    --primary-color: #00bfa5; 
+    --secondary-color: #007bff;
+    --dark-color: #0f172a; 
+    --light-color: #f8f9fa; 
+    --white-color: #ffffff;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--white-color);
+    color: #475569;
+    line-height: 1.6;
+    overflow-x: hidden; /* Sağa sola taşmaları kesin engeller */
+}
+
+h1, h2, h3, h4, h5, h6, .navbar-brand, .section-title, .btn, label.form-label, .badge {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--dark-color);
+    letter-spacing: -0.02em;
+}
+
+.bg-light-custom { background-color: var(--light-color) !important; }
+
+/*==================================
+  LOGO VE MENÜ 
+==================================*/
+
+/* 1. Logonun olduğu sol tarafı kısıtlayalım */
+.navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    margin-right: 40px !important; /* Menüyle logo arasına 40px boşluk açar */
+    padding: 0 !important;
+    flex-shrink: 0 !important; /* Logo sıkışmasın */
+}
+
+/* 2. Logo resminin boyutunu sabitleyelim (Yazının üstüne binmesin) */
+.navbar-brand img {
+    height: 45px !important;
+    width: auto !important;
+    margin-right: 12px !important; /* Logo ikonu ile "Nexus Sağlık" yazısı arası */
+}
+
+/* 3. Menü elemanlarının arasına nefes aldıralım */
+.navbar-nav {
+    display: flex !important;
+    gap: 20px !important; /* Menü başlıkları (Hakkımızda, Birimler vb.) arası boşluk */
+    margin-right: auto !important; /* Menüyü sola, logoya yakın ama mesafeli tutar */
+}
+
+/* 4. Alt çizgi efekti (Yazının tam altında ve doğru genişlikte olsun) */
+.navbar-nav .nav-link {
+    padding: 10px 5px !important; /* Çizgiyle yazı arası mesafe */
+    position: relative;
+    white-space: nowrap !important; /* Yazıların alt alta binmesini engeller */
+}
+
+/* Alt çizginin hizasını düzeltiyoruz */
+.navbar-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: -5px; /* Yazının biraz daha altına indirir */
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #00bfa5;
+    border-radius: 2px;
+}
+
+/*==================================
+  HERO SECTION
+==================================*/
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('img/hastane_bas.png') no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 5rem;
+    color: var(--white-color);
+    text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 1.5s ease-out forwards;
+}
+
+.hero-section h1 span { color: var(--primary-color); }
+
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+/*==================================
+  NAVBAR TAM DÜZELTME (BİNMELERİ ÇÖZER)
+==================================*/
+
+/* 1. Navbar'ın genel ferahlığı */
+.navbar {
+    padding: 15px 0 !important;
+    min-height: 85px !important;
+}
+
+/* 2. Konteyner içindeki elemanları birbirinden uzaklaştırır */
+.navbar .container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    max-width: 1400px !important; /* Ekranı biraz daha geniş kullanalım */
+}
+
+/* 3. Logo ve Marka İsmi (Üst üste binmeyi önleyen sol blok) */
+.navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    margin-right: 30px !important;
+    flex-shrink: 0 !important; /* Logo sıkışıp küçülmesin */
+}
+
+/* 4. MENÜ LİSTESİ (Yazıların arasına nefes aldırır) */
+.navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 15px !important; /* Yazıların arasındaki boşluk */
+    margin-right: auto !important; /* Menüyü sola, logoya yakın ama mesafeli tutar */
+    align-items: center !important;
+}
+
+/* 5. MENÜ YAZILARI (Renk ve Hover) */
+.navbar-nav .nav-link {
+    color: #1e293b !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    padding: 8px 12px !important;
+    position: relative; /* Alt çizgi için gerekli */
+    white-space: nowrap !important; /* Yazıların alt alta binmesini engeller */
+}
+
+/* 6. Mouse Üzerine Gelince Mavi Olsun (Alt çizgi binme yapmaz artık) */
+.navbar-nav .nav-link:hover, 
+.navbar-nav .nav-link.active {
+    color: #00bfa5 !important;
+}
+
+/* 7. Alt çizgi efekti (Yazıyı yukarı itmeden şık durur) */
+.navbar-nav .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 12px;
+    right: 12px;
+    height: 3px;
+    background-color: #00bfa5;
+    border-radius: 2px;
+}
+
+/* 8. Randevu Sorgula Butonu (En sağa kilitler) */
+.navbar .btn {
+    flex-shrink: 0 !important;
+    margin-left: 20px !important;
+}
+
+/*==================================
+  TIBBİ BİRİMLER (Kartların Kurtuluşu)
+==================================*/
+.department-card {
+    background: var(--white-color);
+    border: 1px solid #f1f5f9;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.04);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.department-card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.08); }
+.department-card .icon { font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+.department-card p.flex-grow-1 { flex-grow: 1; } /* Butonu en alta iter */
+
+/*==================================
+  HAKKIMIZDA BÖLÜMÜ (Sol Kutu - Mavi Filtre Kaldırıldı)
+==================================*/
+.bg-primary-custom-light {
+    background-color: #1e293b !important; /* Resim yüklenmezse arka plan şık bir koyu renk olsun */
+    /* Turkuaz boyayı sildik! Yazılar okunsun diye sadece çok hafif siyah bir karartma bıraktık */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), url('img/team.png') !important;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+/*==================================
+  BUTON STİLLERİ (Toparlandı)
+==================================*/
+.btn-primary-custom {
+    background-color: var(--primary-color); border-color: var(--primary-color); color: var(--white-color);
+    border-radius: 50px; padding: 10px 25px; font-weight: 600; white-space: nowrap; transition: all 0.3s ease;
+}
+.btn-primary-custom:hover { background-color: #00a68f; color: var(--white-color); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 191, 165, 0.3); }
+
+.btn-outline-teal {
+    color: var(--primary-color); border: 2px solid var(--primary-color); font-weight: 600;
+    border-radius: 50px; padding: 8px 25px; background: transparent; transition: all 0.3s ease;
+}
+.btn-outline-teal:hover { background: var(--primary-color); color: var(--white-color); box-shadow: 0 4px 12px rgba(0, 191, 165, 0.2); }
+
+.btn-detay-beyaz {
+    background-color: var(--white-color) !important; color: var(--primary-color) !important;
+    border: 1px solid #e2e8f0 !important; font-weight: 600; border-radius: 50px; padding: 8px 20px; transition: all 0.3s ease !important;
+}
+.btn-detay-beyaz:hover { transform: scale(1.05) !important; background-color: var(--primary-color) !important; color: var(--white-color) !important; border-color: var(--primary-color) !important; }
+
+/*==================================
+  SLIDER (Doktorlar ve Sağlık Dergisi)
+==================================*/
+.magazine-container, .doctor-slider, #magazineSlider, #doctorSlider {
+    display: flex !important; overflow-x: auto !important; scroll-behavior: smooth !important;
+    scrollbar-width: none !important; -ms-overflow-style: none !important; padding: 20px 5px !important;
+}
+
+.magazine-container::-webkit-scrollbar, .doctor-slider::-webkit-scrollbar, #magazineSlider::-webkit-scrollbar, #doctorSlider::-webkit-scrollbar {
+    display: none !important; /* Çirkin çubukları gizler */
+}
+
+.magazine-item { flex: 0 0 350px !important; min-width: 350px !important; }
+.doctor-item { flex: 0 0 300px !important; min-width: 300px !important; }
+
+.doctor-card { background: transparent !important; border: none !important; box-shadow: none !important; }
+.doctor-image-wrapper { background: transparent !important; }
+
+/* Elit Yuvarlak Oklar */
+.elit-nav-btn {
+    width: 50px; height: 50px; border-radius: 50% !important; border: 2px solid #e0f7f4 !important;
+    background: var(--white-color) !important; color: var(--primary-color) !important;
+    display: flex !important; align-items: center; justify-content: center; cursor: pointer;
+    transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 10;
+}
+.elit-nav-btn:hover { background: var(--primary-color) !important; color: var(--white-color) !important; border-color: var(--primary-color) !important; transform: scale(1.1); }
+
+/*==================================
+  YÜZEN RANDEVU BUTONU
+==================================*/
+.floating-appointment-btn {
+    position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%);
+    background-color: var(--white-color); color: var(--primary-color);
+    padding: 14px 30px; border-radius: 50px; box-shadow: 0 10px 30px rgba(0, 191, 165, 0.25);
+    display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem;
+    z-index: 1040; text-decoration: none; transition: all 0.3s ease;
+}
+.floating-appointment-btn:hover { color: var(--white-color); background-color: var(--primary-color); transform: translateX(-50%) translateY(-5px); box-shadow: 0 15px 35px rgba(0, 191, 165, 0.4); }
+
+.blinking-dot {
+    width: 12px; height: 12px; background-color: var(--primary-color); border-radius: 50%;
+    animation: blinker 1.5s cubic-bezier(0.5, 0, 1, 1) infinite alternate; box-shadow: 0 0 8px var(--primary-color);
+}
+.floating-appointment-btn:hover .blinking-dot { background-color: var(--white-color); box-shadow: 0 0 10px var(--white-color); }
+@keyframes blinker { 0% { opacity: 1; transform: scale(1); } 100% { opacity: 0.3; transform: scale(0.8); } }
+
+/*==================================
+  FOOTER STİLLERİ
+==================================*/
+.footer { background-color: var(--dark-color); color: var(--white-color); padding: 50px 0 20px 0; }
+.footer h5 { color: var(--primary-color); font-weight: 600; }
+.footer a { color: #94a3b8; text-decoration: none; transition: color 0.3s; }
+.footer a:hover { color: var(--primary-color); }
+.footer .social-icons a { font-size: 1.5rem; margin-right: 15px; color: #cbd5e1; transition: color 0.3s; }
+.footer .social-icons a:hover { color: var(--primary-color); }
+
+/*==================================
+  MOBİL UYUMLULUK
+==================================*/
+@media (max-width: 992px) {
+    .navbar-expand-lg .navbar-nav .nav-link { padding-right: 0.8rem !important; padding-left: 0.8rem !important; }
+}
+@media (max-width: 767px) {
+    .hero-section h1 { font-size: 3rem; }
+    .section { padding: 60px 0; }
+    .magazine-item { flex: 0 0 85% !important; min-width: 85% !important; }
+    .doctor-item { flex: 0 0 280px !important; min-width: 280px !important; }
+    .footer .col-md-4, .footer .col-md-2, .footer .col-md-3 { text-align: center; }
+    .footer .social-icons { text-align: center; margin-top: 15px; }
+    .footer .social-icons a { margin: 0 8px; }
+}
+
+/*==================================
+  DOKTOR KARTLARINI EZİLMEKTEN KURTARAN ZIRH
+==================================*/
+.doctor-col, .doctor-item { 
+    flex: 0 0 320px !important; 
+    min-width: 320px !important; 
+    max-width: 320px !important;
+    padding: 0 10px !important; /* Yanlardan nefes payı */
+}
+
+/* Eğer doktor resimleri de ezildiyse (oval olduysa) bunu da düzeltir: */
+.doctor-col img, .doctor-item img {
+    object-fit: cover !important;
+}
+
+/*==================================
+  DOKTOR KARTLARI HOVER (YUKARI KALKMA) EFEKTİ
+==================================*/
+.doctor-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid #f1f5f9 !important; /* Etrafına çok hafif bir çizgi */
+}
+
+.doctor-card:hover {
+    transform: translateY(-10px) !important; /* Mouse gelince 10px yukarı zıplar */
+    box-shadow: 0 15px 35px rgba(0, 191, 165, 0.15) !important; /* Altına elit bir gölge verir */
+    border-color: #e0f7f4 !important;
+}
+
+
+/*==================================
+  DOKTOR KARTLARI - PREMİUM TOK GÖRÜNÜM
+==================================*/
+.doctor-card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important; /* Kartın etrafını saran çok şık, hafif gri çerçeve */
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important; /* Kartı zeminden koparan tok gölge */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    overflow: hidden;
+}
+
+/* Mouse ile üzerine gelince olacak efsane efekt */
+.doctor-card:hover {
+    transform: translateY(-8px) !important; /* Hafif yukarı kalkar */
+    box-shadow: 0 15px 30px rgba(0, 191, 165, 0.15) !important; /* Gölge yeşilimsi tona döner */
+    border-color: #00bfa5 !important; /* O gri çerçeve anında turkuaz/yeşil rengine bürünür */
+}
+
+/* Fotoğraf ile yazının arasını ayıran ince çizgi (Opsiyonel ama çok şık durur) */
+.doctor-card .card-body {
+    border-top: 1px solid #f1f5f9 !important;
+    padding: 20px 15px !important;
+}
+
+/*==================================
+  DOKTOR KARTLARI - ARADAKİ BOŞLUĞU KISMA
+==================================*/
+#doctorSlider {
+    gap: 12px !important; /* Eskiden 20px'in üzerindeydi, şimdi omuz omuza getirdik */
+}
+
+/*==================================
+  SİTEYİ KOMPLE MOBİL UYUMLU YAPAN "TAM ZIRH"
+==================================*/
+@media (max-width: 768px) {
+    /* 1. TAŞMA VE YAMUKLUK GİDERİCİ (En Kritik Kısım) */
+    html, body {
+        overflow-x: hidden !important;
+        width: 100vw !important;
+        position: relative;
+    }
+
+    /* 2. DOKTOR KARTLARI EKRANA KİTLEME SİSTEMİ */
+    #doctorSlider, #magazineSlider {
+        padding: 10px 10px !important;
+        gap: 15px !important;
+        scroll-snap-type: x mandatory !important; /* Kaydırınca kartı ekranın tam ortasına şak diye oturtur */
+    }
+    
+    .doctor-col, .doctor-item { 
+        flex: 0 0 85vw !important; /* Mobilde sabit piksel yerine ekranın %85'ini kaplar */
+        min-width: 85vw !important; 
+        max-width: 85vw !important;
+        scroll-snap-align: center !important; /* Çıkan kartı merkeze kilitler */
+    }
+
+    /* 3. RANDEVU BUTONU (Mobilde Yamulmaz, Alta Tam Oturur) */
+    .floating-appointment-btn {
+        width: 90vw !important; /* Telefondan giren adamın başparmağına tam otursun diye genişlettik */
+        bottom: 20px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        justify-content: center !important; /* İçindeki yazıyı ve noktayı tam merkeze alır */
+        font-size: 1rem !important;
+        padding: 14px 20px !important;
+        border-radius: 50px !important;
+    }
+
+    /* 4. SLIDER SAĞ-SOL BUTONLARI */
+    .slider-controls {
+        display: flex !important; 
+        visibility: visible !important;
+        margin-top: 15px !important;
+        gap: 10px !important;
+    }
+    
+    .elit-nav-btn {
+        width: 45px !important; 
+        height: 45px !important;
+        font-size: 1rem !important;
+    }
+
+    /* 5. GENEL GÖRÜNÜM KİBARLAŞTIRMALARI */
+    .section {
+        padding: 50px 0 !important; /* Mobilde bölümler arası devasa boşlukları kısar */
+    }
+    
+    .hero-section h1 {
+        font-size: 2.8rem !important; /* Ana başlık mobilde taşıp yamultmasın diye küçültüldü */
+    }
+    
+    .section-title {
+        font-size: 1.8rem !important;
+        margin-bottom: 30px !important;
+    }
+}
+
+/*==================================
+  DOKTOR KARTLARI - MAVİ HOVER EFEKTİNİ KALDIRMA VE DÜZELTME
+==================================*/
+
+/* Bu CSS kodunu sitenizin <style> etiketleri içine veya .css dosyanıza ekleyin */
+
+/* 1. Kapsayıcı Kartı (Ana yamukluk kaynağı olabilir) */
+.doctor-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border: 1px solid #e2e8f0 !important; /* Hafif gri çerçeve (varsayılan) */
+}
+
+/* 2. Kartın Hover Hali (Yamulmayı ve Mavi Efekti Kaldırır) */
+.doctor-card:hover {
+  /* Mavi renkli arka planı kaldır, beyaz yap */
+  background-color: #ffffff !important;
+
+  /* Mavi renkli gölgeyi kaldır, nötr gri bir gölge yap */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+
+  /* Mavi renkli çerçeveyi kaldır, nötr gri çerçeve yap */
+  border-color: #e2e8f0 !important;
+
+  /* Kartın hafif yukarı kalkmasını koru (opsiyonel) */
+  transform: translateY(-8px) !important;
+}
+
+/* Eğer randevu al butonun da yamuluyorsa */
+.randevu-al-btn:hover {
+  background-color: #00bfa5 !important; /* Normal yeşil rengi koru */
+  border-color: #00bfa5 !important;
+  box-shadow: 0 4px 10px rgba(0, 191, 165, 0.2) !important;
+}
+
+/* Sadece Navbar Binmesini Çözen İlaç */
+.navbar .container {
+    display: flex !important;
+    justify-content: space-between !important; /* Logo, Menü ve Butonu köşelere fırlatır */
+    flex-wrap: nowrap !important; /* Alt alta binmeyi yasaklar */
+}
+
+.navbar-brand {
+    margin-right: 50px !important; /* Logo ile menü arasına 50px duvar örer */
+    flex-shrink: 0 !important; /* Logo daralmasın */
+}
+
+.navbar-nav {
+    margin: 0 auto !important; /* Menü listesini tam merkeze çiviler */
+    gap: 20px !important; /* Yazıların arasına nefes aldırır */
+}
+
+/*==================================
+  BÖLÜMLERİN BİRBİRİNE GİRMESİNİ ENGELLE
+==================================*/
+#neden-biz, .section, #hakkimizda {
+    margin-top: 0 !important; /* Negatif margin varsa iptal eder */
+    padding-top: 80px !important; /* Üstten temiz bir boşluk bırakır */
+    position: relative !important;
+    z-index: 1 !important;
+    background-color: #ffffff !important;
+}
+
+/* Giriş (Hero) resminin bittiği yeri netleştirelim */
+.hero-section {
+    margin-bottom: 0 !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.navbar {
+    position: sticky !important; /* Sayfayı kaydırdıkça tepede kalsın */
+    top: 0;
+    z-index: 1050 !important; /* Her şeyin üstünde olsun */
+    background-color: #ffffff !important; /* Saydamlığı kesin bitirir */
+    height: 100px !important;
+    display: flex !important;
+    align-items: center !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+/*==================================
+  KAYDIRMA BUTONLARINI DUVARDAN KURTARMA
+==================================*/
+
+/* 1. Butonları saran ana alana alttan nefes payı veriyoruz */
+.slider-controls {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-top: 40px !important; /* Slider ile butonlar arası boşluk */
+    padding-bottom: 25px !important; /* Butonların altının kesilmemesi için kritik pay */
+    gap: 20px !important;
+}
+
+/* 2. Butonların kendisini de biraz yukarı itelim ve gölgesini netleştirelim */
+.elit-nav-btn {
+    width: 55px !important; 
+    height: 55px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12) !important; /* Altı kesilmesin diye gölgeyi yaydık */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #fff !important;
+    border: 2px solid #e0f7f4 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+}
+
+/* 3. Hover olunca biraz daha yukarı zıplatalım */
+.elit-nav-btn:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 10px 20px rgba(0, 191, 165, 0.2) !important;
+}
+/*==================================
+  MOBİL MENÜ (HAMBURGER) KURTARMA OPERASYONU
+==================================*/
+@media (max-width: 991px) {
+    /* 1. Beton gibi tek satır zorunluluğunu kaldırıyoruz */
+    .navbar .container {
+        flex-wrap: wrap !important; /* Artık alt satıra inmeye izin var */
+    }
+
+    /* 2. Bootstrap'in açma/kapama sistemini serbest bırakıyoruz (ÖNEMLİ) */
+    .navbar-collapse:not(.show) {
+        display: none !important; /* Menü kapalıyken kesinlikle gizle */
+    }
+    
+    .navbar-collapse.show {
+        display: flex !important; /* Düğmeye basılıp açıldığında göster */
+        flex-direction: column !important; /* İçindekileri yan yana değil alt alta diz */
+        flex-basis: 100% !important; /* Tüm genişliği kaplayıp alt satıra geçer */
+        margin-top: 15px !important;
+        background-color: #ffffff !important; 
+        border-radius: 15px !important;
+        padding: 20px !important;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+        border: 1px solid #f1f5f9 !important;
+    }
+
+    /* 3. Menü yazılarını alt alta ortala */
+    .navbar-nav {
+        flex-direction: column !important;
+        gap: 15px !important;
+        width: 100% !important;
+    }
+
+    .navbar-nav .nav-link {
+        text-align: center !important;
+        padding: 10px 0 !important;
+        white-space: normal !important; /* Kelimeler sığmazsa alta inebilsin */
+        font-size: 1.2rem !important; /* Mobilde parmakla basması kolay olsun */
+    }
+
+    /* 4. Alt çizgi efektini mobilde tam ortaya alalım */
+    .navbar-nav .nav-link.active::after {
+        width: 40% !important;
+        left: 30% !important;
+    }
+
+    /* 5. Randevu Butonunu da menünün en altına tok bir şekilde koyalım */
+    .navbar .btn-turkuaz, .navbar .btn-primary {
+        margin: 20px auto 0 auto !important;
+        display: block !important;
+        text-align: center !important;
+        width: 90% !important;
+    }
+}
+
+  /* --- DOKTOR PANELİ ÖZEL TASARIMI --- */
+:root {
+    --nexus-teal: #00bfa5;
+    --nexus-dark: #0f172a;
+    --sidebar-width: 280px;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: white;
+    border-right: 1px solid #e2e8f0;
+    padding: 2rem 1.5rem;
+    z-index: 1000;
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    background-color: #f8fafc;
+    min-height: 100vh;
+}
+
+.doctor-profile img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 4px solid #f1f5f9;
+}
+
+.table-custom {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.text-teal { color: var(--nexus-teal) !important; }
+
+/* Mobil Uyumluluk */
+@media (max-width: 992px) {
+    .sidebar { width: 100%; height: auto; position: relative; }
+    .main-content { margin-left: 0; }
+}
+
+  /* --- DOKTOR PANELİ ESTETİK DOKUNUŞLAR --- */
+:root {
+    --nexus-teal: #00bfa5; /* Ana sayfa rengimiz */
+    --nexus-light-bg: #f8fafc;
+}
+
+/* 1. Doktor Fotoğrafı Çerçevesi */
+.doctor-profile img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border: 3px solid var(--nexus-teal); /* İnce zarif turkuaz çerçeve */
+    padding: 3px; /* Fotoğraf ile çerçeve arasında minik boşluk */
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 191, 165, 0.2); /* Çok hafif turkuaz ışıltı */
+}
+
+/* 2. Tarih Seçme Panelinin Arkasındaki Beyaz Panel */
+.main-header {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0 !important; /* İnce gri çizgi */
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05); /* Zarif derinlik */
+    margin-bottom: 30px;
+}
+
+/* Tarih değiştirme alanını biraz daha şık yapalım */
+.bg-light.rounded-3.border {
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Sidebar'daki aktif menü rengi */
+.sidebar .list-group-item.active {
+    background-color: var(--nexus-teal) !important;
+    border-color: var(--nexus-teal) !important;
+}
+
+/* --- MODAL SIĞDIRMA VE MODERNLEŞTİRME --- */
+
+/* 1. Modalın içindeki boşlukları daraltıyoruz */
+.modal-body {
+    padding: 1.5rem !important; /* Standart boşluğu biraz azalttık */
+}
+
+/* 2. Eğer modal içinde resim varsa maksimum boyutu sınırlıyoruz */
+.modal-body img {
+    max-height: 200px; /* Resim çok yer kaplamasın */
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+/* 3. Yazı boyutlarını ve satır aralıklarını optimize ediyoruz */
+.modal-body p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+}
+
+/* 4. Başlığı biraz küçültüyoruz */
+.modal-title {
+    font-size: 1.25rem;
+}
+
+/* 5. Mobilde ve küçük ekranlarda modalın çok uzamasını engelliyoruz */
+@media (max-height: 800px) {
+    .modal-dialog {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    .modal-body {
+        max-height: 70vh; /* İçerik çok uzunsa kendi içinde kaydırır, ana sayfayı bozmaz */
+        overflow-y: auto;
+    }
+}
+
+/* --- KESİN ÇÖZÜM: BUTON VE İKON HOVER PAKETİ --- */
+
+/* 1. Butonların Temel Geçiş Yumuşaklığı (Force) */
+.btn, button, .fas, .far, .doctor-profile img {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* --- RENK SAVAŞINI KAZANAN HOVER KODU --- */
+
+/* 1. Butonun ana halini biraz yumuşatalım ki geçiş belli olsun */
+.btn-outline-secondary, .btn-secondary, .btn-detay {
+    transition: all 0.4s ease !important;
+}
+
+/*==================================
+  SAĞLIK TURİZMİ YÜZEN MAİL BUTONU
+==================================*/
+.floating-mail-btn {
+    position: fixed;
+    bottom: 30px; /* Alttan mesafe */
+    left: 50%;
+    transform: translateX(-50%); /* Tam ortalar */
+    background-color: #ffffff; /* Beyaz gövde */
+    color: #00bfa5; /* Turkuaz yazı ve ikon */
+    padding: 15px 35px;
+    border-radius: 50px; /* Tam yuvarlak kenarlar */
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    z-index: 2000; /* Her şeyin üstünde durur */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 2px solid #e0f7f4;
+}
+
+/* Mouse üstüne gelince (Hover) */
+.floating-mail-btn:hover {
+    background-color: #00bfa5; /* Turkuaz dolgu */
+    color: #ffffff; /* Beyaz yazı */
+    transform: translateX(-50%) translateY(-10px) scale(1.05); /* Yukarı zıplar ve büyür */
+    box-shadow: 0 20px 40px rgba(0, 191, 165, 0.3) !important;
+}
+
+/* Yanıp sönen küçük turkuaz nokta */
+.blinking-dot-mail {
+    width: 10px;
+    height: 10px;
+    background-color: #00bfa5;
+    border-radius: 50%;
+    animation: pulse-mail 1.5s infinite;
+}
+
+.floating-mail-btn:hover .blinking-dot-mail {
+    background-color: #ffffff;
+}
+
+@keyframes pulse-mail {
+    0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(0, 191, 165, 0.7); }
+    70% { transform: scale(1.2); opacity: 0.5; box-shadow: 0 0 0 10px rgba(0, 191, 165, 0); }
+    100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(0, 191, 165, 0); }
+}
+
+/* Mobilde butonu biraz daha küçük ve kibar yapalım */
+@media (max-width: 768px) {
+    .floating-mail-btn {
+        width: 85vw;
+        font-size: 1rem;
+        padding: 12px 20px;
+        bottom: 20px;
+    }
+}
+
+/*==================================
+  SOL ÜST GERİ DÖNÜŞ BUTONU
+==================================*/
+.back-to-home {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 2000; /* Her şeyin üstünde kalsın */
+    background-color: rgba(255, 255, 255, 0.9); /* Hafif şeffaf beyaz */
+    color: var(--nexus-dark); /* Kurumsal lacivert */
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    border: 1px solid #e2e8f0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(5px); /* Arkadaki görseli hafif flulaştırır, çok elit durur */
+}
+
+/* Mouse üstüne gelince (Hover) */
+.back-to-home:hover {
+    background-color: #00bfa5; /* Bizim meşhur turkuaz */
+    color: #ffffff; /* Yazı beyaz */
+    border-color: #00bfa5;
+    transform: translateX(5px) scale(1.05); /* Sağa doğru hafif zıplar */
+    box-shadow: 0 10px 20px rgba(0, 191, 165, 0.2) !important;
+}
+
+/* Mobilde butonu biraz daha küçültelim */
+@media (max-width: 768px) {
+    .back-to-home {
+        top: 15px;
+        left: 15px;
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+}
