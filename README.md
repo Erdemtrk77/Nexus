@@ -32,3 +32,5 @@ Kullanıcı dostu arayüzü ve güçlü güvenlik altyapısı ile sağlık perso
 * **Frontend:** HTML5, CSS3, JavaScript
 * **UI/UX Framework:** Bootstrap 5
 * **Etkileşim:** SweetAlert2 (Dinamik Uyarılar), FontAwesome 6
+
+Siteyi Canlı İncelemek İçin: http://nexushastanesi.gt.tc
